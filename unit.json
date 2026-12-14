@@ -9,5 +9,62 @@
   "nonce": "3c2c9d94-3484-486f-ae30-987afc6d067e",
   "base_oid": "07677b04a62c81933b844efb8785846d69388337",
   "integration_ref": "refs/aidlc/home/159e6bbb/d8e1f7613057/plan",
-  "predecessor_oid": null
+  "predecessor_oid": "c4ed41592bd5d487e895f06006f69c4d185df8d6",
+  "result": {
+    "by": "Diego dev 1",
+    "repos": [
+      {
+        "repo": "meeting-room-booking-app",
+        "branch": "u2-room",
+        "base": "475ee4c04f18a2c9d6cba620162226d9fc992d1e",
+        "heads": [
+          "7fdc67bc979395900644c217abb0adb8c9d7169d"
+        ],
+        "paths": {
+          "apps/api/migrations/004_create_rooms.ts": "896c9674f11e4d1bcf79cc7fd1f5dbfb8b09b0f8",
+          "apps/api/migrations/index.ts": "353f7a229ee83582d94d9b68efea5d9aff9961d3",
+          "apps/api/src/adapters/db/repositories/PgRoomRepository.ts": "ef2673f9bc25ac3aecc15827901da0ba000b422f",
+          "apps/api/src/adapters/http/errorHandler.ts": "6585f0ee7438eb399176cbb7f43d7ee1b014b40c",
+          "apps/api/src/adapters/http/routes/index.ts": "0ea7ceca271a9b71c7d34b43f743079672b8fce0",
+          "apps/api/src/adapters/http/routes/rooms.ts": "6a63bf5ae8d97739e1f30c43f22b16d4cd5bb9ad",
+          "apps/api/src/adapters/http/schemas/rooms.ts": "8b71e4092d0dec7b28d6aa96338e4c03d924800e",
+          "apps/api/src/adapters/observability/metricsHooks.ts": "dd886cd0cd364abff98b20fcde5d8cb4a947f39c",
+          "apps/api/src/app.ts": "74e8ae665580d4b7b41c370bf28590be56a1782a",
+          "apps/api/src/domain/contracts/RoomServiceV1.ts": "ee756b0b534255907fd1f06f2b4b553d8f7cb945",
+          "apps/api/src/domain/entities/Room.ts": "eef14de0238c26fc97bd4dad30032f1e0ba9521f",
+          "apps/api/src/domain/errors/RoomErrors.ts": "7fd231e510cc1d420d1a74852b232aba76dd4c5e",
+          "apps/api/src/domain/repositories/RoomRepository.ts": "91266fb8894c1795ac69a22f2635a774d9847037",
+          "apps/api/src/domain/services/RoomService.ts": "a3e78303901fa01789690f17b2cc8aa53e2ea648",
+          "apps/api/src/main.ts": "ee2a983ca84b96ce633a5bdcaa9417a4f28338c1",
+          "apps/api/tests/fixtures/rooms.ts": "85051326be7541c6efc59847955bca61927dd8a7",
+          "apps/api/tests/integration/helpers/db.ts": "d557c4c440e5ba74017cc9a7fb9f6758df0deddf",
+          "apps/api/tests/integration/roomsDataModel.test.ts": "89385abd83a0912cb0f229b6e83ae784ba4a04cd",
+          "apps/api/tests/integration/roomsRepository.test.ts": "b84857c628b88240b8dee986ba12cd7337059eb6",
+          "apps/api/tests/unit/api/authApi.test.ts": "31ace357ce0f5b5f066f33e95c22aaf95af65ff5",
+          "apps/api/tests/unit/api/roomsApi.test.ts": "64ddcbdc0f0ade3828354d3bb261eb7187f7b2d3",
+          "apps/api/tests/unit/domain/roomService.test.ts": "50cd0571cf9ca0cfc465d19a24913f5c3f463a30",
+          "apps/api/tests/unit/helpers/fakeRoomRepository.ts": "5af2d7eae884d745ad140f2e6c005b7aca7eca99"
+        },
+        "patch_id": "ad70c91942fbdc681a6eb98ddb93b21cfbcf0c1c"
+      }
+    ],
+    "outputs": [
+      "construction/u2-room/code-generation/code-generation-plan.md",
+      "construction/u2-room/code-generation/code-summary.md",
+      "construction/u2-room/code-generation/traceability.json",
+      "construction/u2-room/code-generation/unit-test-instructions.md",
+      "construction/u2-room/infrastructure-design/cicd-pipeline.md",
+      "construction/u2-room/infrastructure-design/infrastructure-specification.md",
+      "construction/u2-room/infrastructure-design/monitoring-design.md",
+      "construction/u2-room/nfr-design/performance-design.md",
+      "construction/u2-room/nfr-design/reliability-design.md",
+      "construction/u2-room/nfr-design/scalability-design.md",
+      "construction/u2-room/nfr-design/security-design.md",
+      "construction/u2-room/nfr-requirements/performance-requirements.md",
+      "construction/u2-room/nfr-requirements/reliability-requirements.md",
+      "construction/u2-room/nfr-requirements/scalability-requirements.md",
+      "construction/u2-room/nfr-requirements/security-requirements.md",
+      "construction/u2-room/nfr-requirements/traceability.json"
+    ]
+  }
 }

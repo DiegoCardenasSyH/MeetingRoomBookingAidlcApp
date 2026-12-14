@@ -1,0 +1,470 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-room",
+  "upstream_ids": [
+    "FR2.1",
+    "FR2.2",
+    "FR2.3",
+    "FR2.4",
+    "FR2.5",
+    "FR2.6",
+    "FR1.4",
+    "FR3.6",
+    "FR7.1",
+    "WF2.1",
+    "WF2.2",
+    "WF2.3",
+    "WF2.4",
+    "WF2.5",
+    "WF2.6",
+    "US2.1",
+    "US2.2",
+    "US2.3",
+    "US2.4",
+    "US2.5",
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC2.1.3",
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3",
+    "AC2.4.1",
+    "AC2.4.2",
+    "AC2.4.3",
+    "AC2.5.1",
+    "AC2.5.2",
+    "AC2.5.3",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR2.9",
+    "NFR1.4.1",
+    "NFR1.4.2",
+    "NFR1.4.3",
+    "NFR1.4.4",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.8",
+    "NFR2.9",
+    "NFR2.10",
+    "NFR2.11",
+    "NFR2.12",
+    "NFR3.3",
+    "NFR3.5",
+    "NFR-OBS-1",
+    "NFR-OBS-2",
+    "NFR-OBS-3",
+    "NFR-OBS-4",
+    "NFR-OBS-5",
+    "NFR-OBS-6",
+    "Contract 2",
+    "Contract 5",
+    "Contract 7",
+    "NFR1.4",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.6",
+    "NFR2.5",
+    "NFR2.3",
+    "NFR1.5",
+    "NFR3.1",
+    "NFR3.4",
+    "NFR4.2",
+    "NFR4.1"
+  ],
+  "coverage": [
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/migrations/004_create_rooms.ts"
+    },
+    {
+      "id": "FR2.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "FR2.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "FR2.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "FR2.6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "FR1.4",
+      "status": "N/A",
+      "target": "u1-auth"
+    },
+    {
+      "id": "FR3.6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/integration/roomsRepository.test.ts"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/errorHandler.ts"
+    },
+    {
+      "id": "WF2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "WF2.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "WF2.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "WF2.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "WF2.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "WF2.6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/contracts/RoomServiceV1.ts"
+    },
+    {
+      "id": "US2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "US2.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "US2.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "US2.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "US2.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "AC2.1.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/integration/roomsRepository.test.ts"
+    },
+    {
+      "id": "AC2.1.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/domain/roomService.test.ts"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/domain/roomService.test.ts"
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "AC2.4.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "AC2.5.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "AC2.5.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/integration/roomsDataModel.test.ts"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/integration/roomsRepository.test.ts"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/roomsApi.test.ts"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/domain/roomService.test.ts"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/schemas/rooms.ts"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/domain/roomService.test.ts"
+    },
+    {
+      "id": "BR2.9",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/integration/roomsRepository.test.ts"
+    },
+    {
+      "id": "NFR1.4.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR1.4.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR1.4.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR1.4.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/RoomService.ts"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/errorHandler.ts"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/db/repositories/PgRoomRepository.ts"
+    },
+    {
+      "id": "NFR2.8",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR2.9",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR2.10",
+      "status": "N/A",
+      "target": "Room data is non-personal and public within the organization; no field-level encryption or PII handling applies beyond the baseline (security-requirements.md, NFR2.10)"
+    },
+    {
+      "id": "NFR2.11",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/schemas/rooms.ts"
+    },
+    {
+      "id": "NFR2.12",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/errorHandler.ts"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/migrations/004_create_rooms.ts"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/db/repositories/PgRoomRepository.ts"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/migrations/004_create_rooms.ts"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/domain/roomService.test.ts"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/repositories/RoomRepository.ts"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR-OBS-1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/observability/metricsHooks.ts"
+    },
+    {
+      "id": "NFR-OBS-2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/observability/metricsHooks.ts"
+    },
+    {
+      "id": "NFR-OBS-3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/observability/metricsHooks.ts"
+    },
+    {
+      "id": "NFR-OBS-4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/observability/metricsHooks.ts"
+    },
+    {
+      "id": "NFR-OBS-5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "NFR-OBS-6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/errorHandler.ts"
+    },
+    {
+      "id": "Contract 2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/contracts/RoomServiceV1.ts"
+    },
+    {
+      "id": "Contract 5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/routes/rooms.ts"
+    },
+    {
+      "id": "Contract 7",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/errorHandler.ts"
+    }
+  ]
+}
