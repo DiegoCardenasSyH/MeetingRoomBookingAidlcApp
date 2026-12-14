@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "version": 1,
+  "work": {
+    "id": "01a265be-e267-7c3f-9142-ff23159e6bbb",
+    "label": "workshop-facilitar-la-re",
+    "space": "default"
+  },
+  "plan_repo": {
+    "name": "meeting-room-booking-app",
+    "address": "git@github-work:DiegoCardenasSyH/MeetingRoomBookingAidlcApp.git"
+  },
+  "repos": [
+    {
+      "name": "meeting-room-booking-app",
+      "address": "git@github-work:DiegoCardenasSyH/MeetingRoomBookingAidlcApp.git",
+      "branch": "main"
+    }
+  ],
+  "units": [
+    {
+      "name": "u1-auth",
+      "waits_on": [],
+      "repos": [],
+      "record": "meeting-room-booking-app",
+      "word": {}
+    },
+    {
+      "name": "u2-room",
+      "waits_on": [
+        "u1-auth"
+      ],
+      "repos": [],
+      "record": "meeting-room-booking-app",
+      "word": {}
+    },
+    {
+      "name": "u3-scheduling",
+      "waits_on": [],
+      "repos": [],
+      "record": "meeting-room-booking-app",
+      "word": {}
+    },
+    {
+      "name": "u4-booking",
+      "waits_on": [
+        "u1-auth",
+        "u2-room",
+        "u3-scheduling",
+        "u5-audit"
+      ],
+      "repos": [],
+      "record": "meeting-room-booking-app",
+      "word": {}
+    },
+    {
+      "name": "u5-audit",
+      "waits_on": [
+        "u1-auth"
+      ],
+      "repos": [],
+      "record": "meeting-room-booking-app",
+      "word": {}
+    }
+  ],
+  "skeleton": null,
+  "settings": {
+    "Scope": "workshop",
+    "Depth": "Standard",
+    "Test Strategy": "Minimal",
+    "Guard Policy": "off",
+    "Sensors": "on",
+    "Learnings": "on",
+    "Summary Confirmation": "on",
+    "Plan Approval": "on",
+    "Collaborators": "off",
+    "Project Type": "Greenfield",
+    "Unit Gate Rhythm": "per-stage"
+  },
+  "stages": {
+    "workspace-scaffold": "completed",
+    "workspace-detection": "completed",
+    "state-init": "completed",
+    "intent-capture": "pending",
+    "market-research": "pending",
+    "feasibility": "pending",
+    "scope-definition": "pending",
+    "team-formation": "pending",
+    "rough-mockups": "pending",
+    "approval-handoff": "pending",
+    "reverse-engineering": "pending",
+    "practices-discovery": "completed",
+    "requirements-analysis": "completed",
+    "user-stories": "completed",
+    "refined-mockups": "completed",
+    "domain-design": "completed",
+    "units-generation": "completed",
+    "contract-design": "completed",
+    "delivery-planning": "completed",
+    "functional-design": "in-progress",
+    "nfr-requirements": "pending",
+    "nfr-design": "pending",
+    "infrastructure-design": "pending",
+    "code-generation": "pending",
+    "build-and-test": "pending",
+    "ci-pipeline": "pending",
+    "deployment-pipeline": "pending",
+    "environment-provisioning": "pending",
+    "deployment-execution": "pending",
+    "observability-setup": "pending",
+    "incident-response": "pending",
+    "performance-validation": "pending",
+    "feedback-optimization": "pending"
+  },
+  "unit_stages": [
+    "functional-design",
+    "nfr-requirements",
+    "nfr-design",
+    "infrastructure-design",
+    "code-generation"
+  ],
+  "inputs": [
+    {
+      "path": "inception/contract-design/contract-summary.md",
+      "fingerprint": "sha256:482d13035a708fe550cc89a4c3ecb33737530a7daf1bd4c04b71d91d166c366c",
+      "approved": "2026-12-11T19:34:53Z"
+    },
+    {
+      "path": "inception/domain-design/components.md",
+      "fingerprint": "sha256:677aada8df96f3957bb172f1df9552f8a0d35fdddbafb1d903ca3b897aa59e2c",
+      "approved": "2026-12-11T16:57:30Z"
+    },
+    {
+      "path": "inception/domain-design/decisions.md",
+      "fingerprint": "sha256:3514dd248393194c840fa8121eeb0e947b6994058ccac7661974d1401b2094c9",
+      "approved": "2026-12-11T16:57:30Z"
+    },
+    {
+      "path": "inception/domain-design/traceability.json",
+      "fingerprint": "sha256:3b41e072a86cc293c31fec0b9517b8ccf27090fecca001bf3e9c8093cac7249f",
+      "approved": "2026-12-11T16:57:30Z"
+    },
+    {
+      "path": "inception/refined-mockups/accessibility-checklist.md",
+      "fingerprint": "sha256:deb6fe09d3275e24bcd48d9ba9c6062577106666e957dd7c638ccafbb1f68cfb",
+      "approved": "2026-12-11T16:47:08Z"
+    },
+    {
+      "path": "inception/refined-mockups/design-system-mapping.md",
+      "fingerprint": "sha256:211ddf458b4203e88fbec62cc53aceb37c3ffaa364c51a5136ccf45ddc9be7fc",
+      "approved": "2026-12-11T16:47:08Z"
+    },
+    {
+      "path": "inception/refined-mockups/interaction-spec.md",
+      "fingerprint": "sha256:a8e1dec965dbbf6db13205a84a902cddb81d17bc045155c4f6dd370bf802825d",
+      "approved": "2026-12-11T16:47:08Z"
+    },
+    {
+      "path": "inception/refined-mockups/mockups.md",
+      "fingerprint": "sha256:54f42abfb3cc1f2ac9e242e2bae74e943df30201e4bfd611bcf245a9b409d64a",
+      "approved": "2026-12-11T16:47:08Z"
+    },
+    {
+      "path": "inception/refined-mockups/refined-mockups-questions.md",
+      "fingerprint": "sha256:182620eb8972b19902276bc89fe2623f7684a8b9a72266d38534dd66b2ee2c55",
+      "approved": "2026-12-11T16:47:08Z"
+    },
+    {
+      "path": "inception/requirements-analysis/requirements-analysis-questions.md",
+      "fingerprint": "sha256:70b7e3a153077eb2bf5083d9f844aa4c9d656cbcadf710d2a8be9b355434f913",
+      "approved": "2026-12-11T16:15:58Z"
+    },
+    {
+      "path": "inception/requirements-analysis/requirements.md",
+      "fingerprint": "sha256:c4a4b8906fe21d61629ac5e9336ef2bb0976b38b1e2c74e49693620d3b3ec873",
+      "approved": "2026-12-11T16:15:58Z"
+    },
+    {
+      "path": "inception/requirements-analysis/traceability.json",
+      "fingerprint": "sha256:1e9fd04db01f75d1711b4c46f9fe228fbe5f2b5a25f795a2ffcb170babd87d43",
+      "approved": "2026-12-11T16:15:58Z"
+    },
+    {
+      "path": "inception/units-generation/traceability.json",
+      "fingerprint": "sha256:38076e1094793304d01835d7cb08632f5584200cddec81aa6d60904edd8328e7",
+      "approved": "2026-12-11T19:22:19Z"
+    },
+    {
+      "path": "inception/units-generation/unit-of-work-dependency.md",
+      "fingerprint": "sha256:0bf85ae0c11c8775d64137f47df0a2af1ac6c68f769d8c9b12db106ea9145190",
+      "approved": "2026-12-11T19:22:19Z"
+    },
+    {
+      "path": "inception/units-generation/unit-of-work-story-map.md",
+      "fingerprint": "sha256:321d4b9851deef51ea5aad278fad7de6a8c4f695c1fb588d66510f85478c22a9",
+      "approved": "2026-12-11T19:22:19Z"
+    },
+    {
+      "path": "inception/units-generation/unit-of-work.md",
+      "fingerprint": "sha256:c5a8dffc73ca310892d7b20042a42e6827fc25d490eb397a42dba1362c2bde83",
+      "approved": "2026-12-11T19:22:19Z"
+    },
+    {
+      "path": "inception/user-stories/personas.md",
+      "fingerprint": "sha256:3dd590246600d8362521ff74957d23c34fd31a88c21f202375f5894b9d55590e",
+      "approved": "2026-12-11T16:31:05Z"
+    },
+    {
+      "path": "inception/user-stories/stories.md",
+      "fingerprint": "sha256:79d38211144d6049b0bf86c41550be138723959dee7ff90c7abb8b125d6cfb8f",
+      "approved": "2026-12-11T16:31:05Z"
+    },
+    {
+      "path": "inception/user-stories/traceability.json",
+      "fingerprint": "sha256:5a0e4625c4a414e8abc391654dd9b2d4d56464d3e34a07cfcc8284aca2b546d8",
+      "approved": "2026-12-11T16:31:05Z"
+    },
+    {
+      "path": "inception/user-stories/user-stories-assessment.md",
+      "fingerprint": "sha256:03b65b7d4629f6bda0dbe961e0e98bdb3487ab1b19b930f6aa93e0dd71787a8a",
+      "approved": "2026-12-11T16:31:05Z"
+    }
+  ]
+}
