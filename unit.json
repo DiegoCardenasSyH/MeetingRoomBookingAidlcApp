@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "unit": "u1-auth",
+  "intent_uuid": "01a265be-e267-7c3f-9142-ff23159e6bbb",
+  "owner": "dev1",
+  "taken_by": "Diego dev 1",
+  "generation": 1,
+  "nonce": "08d30e2f-a03d-4ca6-938c-53645c8f886f",
+  "base_oid": "e6c81508b685638155411fa5ac9241f46cc7dea8",
+  "integration_ref": "refs/aidlc/home/159e6bbb/d8e1f7613057/plan",
+  "predecessor_oid": null
+}
