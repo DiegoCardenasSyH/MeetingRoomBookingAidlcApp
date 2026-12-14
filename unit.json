@@ -9,5 +9,80 @@
   "nonce": "68c1dda3-416e-4686-9038-3b2e1d7284a6",
   "base_oid": "9bc36a67d6ad871a21bb47291a5d95b345d3c139",
   "integration_ref": "refs/aidlc/home/159e6bbb/d8e1f7613057/plan",
-  "predecessor_oid": null
+  "predecessor_oid": "d860f46aa90cfbbf9316c6e6b5fdaedce093329a",
+  "result": {
+    "by": "Diego dev 1",
+    "repos": [
+      {
+        "repo": "meeting-room-booking-app",
+        "branch": "u4-booking",
+        "base": "35948e2def3a5f80e86c14cbbdea10f245b4de61",
+        "heads": [
+          "0d4ca51f1427f23ebfb7fb0579470f5b83193c76"
+        ],
+        "paths": {
+          "apps/api/migrations/006_create_booking_tables.ts": "98e28191e41b2a797dff3b0d479f3a7fd2639d7b",
+          "apps/api/migrations/index.ts": "feabbed12fd97798823ee8aabf133f528b075217",
+          "apps/api/package.json": "18731e59a54b2b8fd78bb647b05ef9fc15ac42e6",
+          "apps/api/src/adapters/db/repositories/PgBookingRepository.ts": "f4026a4e2bd0956ce2d7571ef1279581dd995ba6",
+          "apps/api/src/adapters/db/repositories/PgConfigRepository.ts": "c49d2fc2086d3f4ed2e3c991d100dfde341eb5fb",
+          "apps/api/src/adapters/http/middleware/bookingAuth.ts": "f0a533e494c5f67f52366ec5372028c7241cce72",
+          "apps/api/src/adapters/http/middleware/bookingRateLimit.ts": "b8aa745f1a586f728d7e48254f2f7eb514e1a773",
+          "apps/api/src/adapters/http/problemDetails.ts": "d29f045a1364e69774af37aadec3f817f0ede67d",
+          "apps/api/src/adapters/http/routes/availability.ts": "3b4193f793fd970b99c7582657429ce74f07ccff",
+          "apps/api/src/adapters/http/routes/bookings.ts": "686a22e9db9db13da9ef4d85d979ebfadb23934e",
+          "apps/api/src/adapters/http/routes/config.ts": "91805b3f9a3602755c651e0181126cdabe8333f5",
+          "apps/api/src/adapters/http/routes/health.ts": "df5a42614de7ab865c16d209625cb5765fc91a89",
+          "apps/api/src/adapters/http/routes/index.ts": "1e3cec1665c7302eab31c0d4a2fd53535bb15ffb",
+          "apps/api/src/adapters/http/schemas/bookingSchemas.ts": "69cb4566d5d8e0bb98beb42c92236058637c83e2",
+          "apps/api/src/adapters/http/schemas/configSchemas.ts": "b0c71f6339d6f60058caa2ac7e7858aa9c08bd2e",
+          "apps/api/src/adapters/observability/bookingMetrics.ts": "c866c6eced28e883e0b7749d7787c520ee57db6c",
+          "apps/api/src/app.ts": "8e184f048ea52fd93ca99b4ddcc23f42359a593a",
+          "apps/api/src/domain/entities/Booking.ts": "b4e1af70145162bcf5667cbbf4afbf7831667100",
+          "apps/api/src/domain/entities/Config.ts": "62b6dec3277d5cfde4bee3e60753ae6c0a8feee3",
+          "apps/api/src/domain/errors/BookingErrors.ts": "3636c9039482f0589db27719d1e93978252bed0a",
+          "apps/api/src/domain/repositories/BookingRepository.ts": "526d4b75874bd314fda92bf0c32927c350906a69",
+          "apps/api/src/domain/repositories/ConfigRepository.ts": "53377eb408362cce7666b2b8445033377311843e",
+          "apps/api/src/domain/services/AvailabilityService.ts": "fdf97589a48eb018a20b9dea8be7a82c8cd65c63",
+          "apps/api/src/domain/services/BookingService.ts": "276d3834fb05e78fee227c80cd36124b8346a830",
+          "apps/api/src/domain/services/ConfigService.ts": "70a74135db3a557c2117b94300de57ada5cc31bc",
+          "apps/api/src/domain/services/businessHoursPortion.ts": "d8ca73262cdfe027e63d4b212bba3df22005134b",
+          "apps/api/src/domain/services/timeout.ts": "f42382f5b4942d444f37575b36680a6359f0fd5d",
+          "apps/api/src/main.ts": "bae8d996aecfaa444d6d1b3fa4c79c2a31384bbf",
+          "apps/api/tests/fixtures/bookings.ts": "1478c41ff3013f7a8a4557ef34d677ddb3b2fc6e",
+          "apps/api/tests/integration/bookingDataModel.test.ts": "c2e698f7a679caa215865c7683e5f18d40fc228e",
+          "apps/api/tests/integration/bookingRepository.test.ts": "af681b41b85b81de8ec19ce071460ecd199b61ff",
+          "apps/api/tests/integration/roomsRepository.test.ts": "59f27844848157d1a9109d16ff3f610c9a0a9c39",
+          "apps/api/tests/unit/api/availabilityApi.test.ts": "e48d9ca179738447da43b857a6c70fdc18ef7c38",
+          "apps/api/tests/unit/api/bookingsApi.test.ts": "8b610301a07876e0a759002656fdcbfd3156d370",
+          "apps/api/tests/unit/api/configApi.test.ts": "21dd179f1670b3407a39e6245307f879e6aeff8a",
+          "apps/api/tests/unit/domain/availabilityService.test.ts": "f6ae54727b7ea5fa900f78d36572bf52ea74a4ae",
+          "apps/api/tests/unit/domain/bookingService.test.ts": "c1cdc268bb54b132d2fbf9ade3cad4c6af43e02f",
+          "apps/api/tests/unit/domain/configService.test.ts": "46a142d5ebd4d14a2b24711365d23f9c313494b6",
+          "apps/api/tests/unit/helpers/fakeBookingRepository.ts": "a52b8f4fb8c89d798d11f625d40b544a851fe3ea",
+          "apps/api/tests/unit/helpers/fakeConfigRepository.ts": "e2ca826ea116bec1322137ed622a5037d3983437",
+          "package-lock.json": "411704f0f3d2f9bb2499e67139a88a50143b9ecd"
+        },
+        "patch_id": "a3563eb2f0ea4028150c583027bb77cfab1e6149"
+      }
+    ],
+    "outputs": [
+      "construction/u4-booking/code-generation/code-generation-plan.md",
+      "construction/u4-booking/code-generation/code-summary.md",
+      "construction/u4-booking/code-generation/traceability.json",
+      "construction/u4-booking/code-generation/unit-test-instructions.md",
+      "construction/u4-booking/infrastructure-design/cicd-pipeline.md",
+      "construction/u4-booking/infrastructure-design/infrastructure-specification.md",
+      "construction/u4-booking/infrastructure-design/monitoring-design.md",
+      "construction/u4-booking/nfr-design/performance-design.md",
+      "construction/u4-booking/nfr-design/reliability-design.md",
+      "construction/u4-booking/nfr-design/scalability-design.md",
+      "construction/u4-booking/nfr-design/security-design.md",
+      "construction/u4-booking/nfr-requirements/performance-requirements.md",
+      "construction/u4-booking/nfr-requirements/reliability-requirements.md",
+      "construction/u4-booking/nfr-requirements/scalability-requirements.md",
+      "construction/u4-booking/nfr-requirements/security-requirements.md",
+      "construction/u4-booking/nfr-requirements/traceability.json"
+    ]
+  }
 }
