@@ -1,0 +1,41 @@
+import Fastify, { type FastifyInstance, type FastifyBaseLogger } from 'fastify';
+import type { Config } from './config/index.js';
+import type { Logger } from './adapters/observability/logger.js';
+import type { AuthMetrics } from './adapters/observability/metrics.js';
+import type pg from 'pg';
+import type { AuthService } from './domain/services/AuthService.js';
+import { registerErrorHandler } from './adapters/http/errorHandler.js';
+import { registerRoutes } from './adapters/http/routes/index.js';
+
+/** Collapsible dependency bundle handed to the application factory. */
+export interface AppDependencies {
+  config: Config;
+  logger: Logger;
+  pool: pg.Pool;
+  metrics: AuthMetrics;
+  authService: AuthService;
+}
+
+/**
+ * Builds the Fastify application instance (TS1.2/ADR4): error handler
+ * (NFR2.5 RFC 7807 mapping), auth routes (UC1–UC3), health probes (RD1.4)
+ * and the /metrics endpoint (OD1.1).
+ */
+export async function buildApp(deps: AppDependencies): Promise<FastifyInstance> {
+  const app = Fastify({
+    // Fastify v4's vendored FastifyBaseLogger type requires `msgPrefix`,
+    // which pino's own Logger type does not declare; the instance is
+    // compatible at runtime.
+    logger: deps.logger as unknown as FastifyBaseLogger,
+    trustProxy: true,
+  });
+
+  registerErrorHandler(app);
+  registerRoutes(app, {
+    authService: deps.authService,
+    pool: deps.pool,
+    metrics: deps.metrics,
+  });
+
+  return app;
+}
