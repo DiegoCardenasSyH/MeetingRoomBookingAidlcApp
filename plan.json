@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 1,
+  "version": 2,
   "work": {
     "id": "01a265be-e267-7c3f-9142-ff23159e6bbb",
     "label": "workshop-facilitar-la-re",
@@ -23,7 +23,26 @@
       "waits_on": [],
       "repos": [],
       "record": "meeting-room-booking-app",
-      "word": {}
+      "word": {
+        "generation": 1,
+        "said_merged": [
+          {
+            "repo": "meeting-room-booking-app",
+            "words": "Los Pull Requests correspondientes a u1-auth y u3-scheduling ya fueron revisados y fusionados en main del repositorio meeting-room-booking-app.\n\nVerifica los merges contra el repositorio remoto, registra la finalización de ambas Units mediante los mecanismos oficiales de AI-DLC y comprueba que sus dependencias se hayan desbloqueado.\n\nNo tomes nuevas Units automáticamente.",
+            "at": "2026-12-14T19:16:55Z",
+            "head": "ade3b6f3aa431daea3a27679f74558fbe84dc224"
+          }
+        ],
+        "verdicts": [
+          {
+            "repo": "meeting-room-booking-app",
+            "merged": true,
+            "how": "by your word: \"Los Pull Requests correspondientes a u1-auth y u3-scheduling ya fueron revisados y fusionados en main del repositorio meeting-room-booking-app.\n\nVerifica los merges contra el repositorio remoto, registra la finalización de ambas Units mediante los mecanismos oficiales de AI-DLC y comprueba que sus dependencias se hayan desbloqueado.\n\nNo tomes nuevas Units automáticamente.\"",
+            "head": "ade3b6f3aa431daea3a27679f74558fbe84dc224"
+          }
+        ],
+        "done": true
+      }
     },
     {
       "name": "u2-room",
