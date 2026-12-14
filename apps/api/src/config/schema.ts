@@ -58,6 +58,11 @@ export const configSchema = z.object({
   LOCKOUT_MAX_ATTEMPTS: z.coerce.number().int().positive().default(5),
   LOCKOUT_DURATION_MINUTES: z.coerce.number().int().positive().default(15),
 
+  // Audit (U5 AuditUnit): table name of the immutable booking audit trail.
+  // No audit-specific secret exists (Q5 of infrastructure design: env files
+  // only); the module reads every other value from the shared config above.
+  AUDIT_LOG_TABLE: z.string().min(1).default('audit_log'),
+
   // Observability
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
 
