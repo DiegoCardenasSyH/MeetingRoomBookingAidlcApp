@@ -64,8 +64,10 @@ describe('PgRoomRepository', () => {
     status: 'confirmed' | 'cancelled' = 'confirmed',
   ) {
     await db.client.query(
+      // user_id is a UUID since u4-booking owns the production bookings table
+      // (migration 006); the previous test-only table had no type constraint.
       `INSERT INTO bookings (room_id, user_id, start_time, end_time, status)
-       VALUES ($1, 'emp-100', $2, $3, $4);`,
+       VALUES ($1, '22222222-2222-4222-8222-222222222222', $2, $3, $4);`,
       [roomId, start, end, status],
     );
   }
@@ -125,10 +127,10 @@ describe('PgRoomRepository', () => {
     await insertBooking(roomId, new Date('2026-12-14T09:00:00Z'), rangeStart);
     // Starts exactly at range end: excluded (end-exclusive).
     await insertBooking(roomId, rangeEnd, new Date('2026-12-14T12:00:00Z'));
-    // Overlaps the range: included.
-    await insertBooking(roomId, new Date('2026-12-14T10:30:00Z'), new Date('2026-12-14T11:30:00Z'));
-    // Fully contains the range: included.
-    await insertBooking(roomId, new Date('2026-12-14T09:30:00Z'), new Date('2026-12-14T11:30:00Z'));
+    // Overlaps the range: included. Mutually adjacent to the other included
+    // booking (u4-booking's exclusion constraint permits adjacency).
+    await insertBooking(roomId, new Date('2026-12-14T10:00:00Z'), new Date('2026-12-14T10:30:00Z'));
+    await insertBooking(roomId, new Date('2026-12-14T10:30:00Z'), new Date('2026-12-14T11:00:00Z'));
     // Overlaps but cancelled: excluded.
     await insertBooking(
       roomId,

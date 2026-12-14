@@ -17,6 +17,7 @@
     "start": "node dist/src/main.js"
   },
   "dependencies": {
+    "@mrbooking/scheduling": "*",
     "@node-rs/bcrypt": "^1.10.0",
     "dotenv": "^16.4.5",
     "fastify": "^4.28.1",

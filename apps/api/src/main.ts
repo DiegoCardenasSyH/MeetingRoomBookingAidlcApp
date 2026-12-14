@@ -4,15 +4,22 @@ import { createLogger } from './adapters/observability/logger.js';
 import { AuthMetrics } from './adapters/observability/metrics.js';
 import { createPool } from './adapters/db/pool.js';
 import { createMetricsHooks, RoomMetrics } from './adapters/observability/metricsHooks.js';
+import { BookingMetrics } from './adapters/observability/bookingMetrics.js';
 import { PgUserRepository } from './adapters/db/repositories/PgUserRepository.js';
 import { PgRefreshTokenRepository } from './adapters/db/repositories/PgRefreshTokenRepository.js';
 import { PgRoomRepository } from './adapters/db/repositories/PgRoomRepository.js';
+import { PgBookingRepository } from './adapters/db/repositories/PgBookingRepository.js';
+import { PgConfigRepository } from './adapters/db/repositories/PgConfigRepository.js';
 import { TokenService } from './domain/services/TokenService.js';
 import { CredentialService } from './domain/services/CredentialService.js';
 import { TokenStore } from './domain/services/TokenStore.js';
 import { LruValidationCache } from './domain/services/LruValidationCache.js';
 import { AuthService } from './domain/services/AuthService.js';
 import { RoomService } from './domain/services/RoomService.js';
+import { ConfigService } from './domain/services/ConfigService.js';
+import { BookingService } from './domain/services/BookingService.js';
+import { AvailabilityService } from './domain/services/AvailabilityService.js';
+import { AuditService } from './audit/audit.service.js';
 import { buildApp } from './app.js';
 
 /**
@@ -62,6 +69,27 @@ async function main(): Promise<void> {
   const roomRepository = new PgRoomRepository(pool);
   const roomService = new RoomService({ roomRepository });
 
+  // BookingUnit (u4-booking): config cache, booking lifecycle, availability.
+  const configService = new ConfigService({
+    configRepository: new PgConfigRepository(pool),
+  });
+  const bookingService = new BookingService({
+    bookingRepository: new PgBookingRepository(pool),
+    configService,
+    roomService,
+    // The audit service binds to the booking transaction's client so the
+    // audit INSERT commits (or rolls back) with the booking write (BR4.1).
+    auditFor: (conn) =>
+      new AuditService(conn, { logger, tableName: config.AUDIT_LOG_TABLE }),
+    logger,
+  });
+  const availabilityService = new AvailabilityService({
+    roomService,
+    configService,
+    logger,
+  });
+  const bookingMetrics = new BookingMetrics(metrics.registry);
+
   const app = await buildApp({
     config,
     logger,
@@ -71,6 +99,10 @@ async function main(): Promise<void> {
     roomService,
     roomRepository,
     roomMetrics: new RoomMetrics(metrics.registry),
+    bookingService,
+    availabilityService,
+    configService,
+    bookingMetrics,
   });
 
   const shutdown = async (signal: string): Promise<void> => {
