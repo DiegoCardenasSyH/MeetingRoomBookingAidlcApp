@@ -3,14 +3,16 @@ import { loadConfig } from './config/index.js';
 import { createLogger } from './adapters/observability/logger.js';
 import { AuthMetrics } from './adapters/observability/metrics.js';
 import { createPool } from './adapters/db/pool.js';
-import { createMetricsHooks } from './adapters/observability/metricsHooks.js';
+import { createMetricsHooks, RoomMetrics } from './adapters/observability/metricsHooks.js';
 import { PgUserRepository } from './adapters/db/repositories/PgUserRepository.js';
 import { PgRefreshTokenRepository } from './adapters/db/repositories/PgRefreshTokenRepository.js';
+import { PgRoomRepository } from './adapters/db/repositories/PgRoomRepository.js';
 import { TokenService } from './domain/services/TokenService.js';
 import { CredentialService } from './domain/services/CredentialService.js';
 import { TokenStore } from './domain/services/TokenStore.js';
 import { LruValidationCache } from './domain/services/LruValidationCache.js';
 import { AuthService } from './domain/services/AuthService.js';
+import { RoomService } from './domain/services/RoomService.js';
 import { buildApp } from './app.js';
 
 /**
@@ -57,7 +59,19 @@ async function main(): Promise<void> {
     metrics: createMetricsHooks(metrics),
   });
 
-  const app = await buildApp({ config, logger, pool, metrics, authService });
+  const roomRepository = new PgRoomRepository(pool);
+  const roomService = new RoomService({ roomRepository });
+
+  const app = await buildApp({
+    config,
+    logger,
+    pool,
+    metrics,
+    authService,
+    roomService,
+    roomRepository,
+    roomMetrics: new RoomMetrics(metrics.registry),
+  });
 
   const shutdown = async (signal: string): Promise<void> => {
     logger.info({ signal }, 'Received shutdown signal, shutting down gracefully');
