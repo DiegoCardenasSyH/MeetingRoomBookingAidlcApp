@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "unit": "u3-scheduling",
+  "intent_uuid": "01a265be-e267-7c3f-9142-ff23159e6bbb",
+  "owner": "dev2",
+  "taken_by": "Diego Dev 2",
+  "generation": 1,
+  "nonce": "d47a21ae-3bc3-4a9f-a894-46effce44d6f",
+  "base_oid": "e6c81508b685638155411fa5ac9241f46cc7dea8",
+  "integration_ref": "refs/aidlc/home/159e6bbb/d8e1f7613057/plan",
+  "predecessor_oid": null
+}
