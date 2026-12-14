@@ -1,0 +1,200 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-audit",
+  "upstream_ids": [
+    "AC5.3.1",
+    "AC5.3.2",
+    "AC5.3.3",
+    "AC5.3.4",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR2.6",
+    "NFR4.1",
+    "NFR2.7",
+    "NFR2.8",
+    "NFR2.9",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR3.5",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8",
+    "BR2.1",
+    "BR2.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC5.3.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/test/audit/audit.service.test.ts"
+    },
+    {
+      "id": "AC5.3.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/test/audit/audit.service.test.ts"
+    },
+    {
+      "id": "AC5.3.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/test/audit/audit.routes.test.ts"
+    },
+    {
+      "id": "AC5.3.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/test/audit/audit.routes.test.ts"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.repository.ts"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/migrations/005_create_audit_log.ts"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.service.ts"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.routes.ts"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.routes.ts"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.routes.ts"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/db/roles/005-audit-role.sql"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "N/A",
+      "target": "Accepted residual risk per security-design Q2=A: no hash chain in this release; documented decision, no code"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.repository.ts"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.service.ts"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.repository.ts"
+    },
+    {
+      "id": "NFR2.8",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.routes.ts"
+    },
+    {
+      "id": "NFR2.9",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.service.ts"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.service.ts"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.service.ts"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/db/roles/005-audit-role.sql"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.service.ts"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.service.ts"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/test/audit/audit.service.test.ts"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/test/audit/audit.service.test.ts"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/test/audit/audit.service.test.ts"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/db/roles/005-audit-role.sql"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.routes.ts"
+    },
+    {
+      "id": "BR1.6",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/test/audit/audit.service.test.ts"
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.repository.ts"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.repository.ts"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/audit/audit.repository.ts"
+    }
+  ]
+}

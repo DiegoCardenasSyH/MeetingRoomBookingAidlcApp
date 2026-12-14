@@ -1,0 +1,35 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u5-audit",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR2.6",
+    "NFR2.7",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1"
+  ],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "availability query is owned by U2/U4; this Unit sets no target for it" },
+    { "id": "NFR1.2", "status": "OK", "target": "NFR1.1 (audit insert p95 < 50ms inside the booking create budget)" },
+    { "id": "NFR1.3", "status": "OK", "target": "NFR1.3 (audit module stays inside the monolith's 50-concurrent-user envelope)" },
+    { "id": "NFR2.1", "status": "OK", "target": "NFR2.1 (GET /audit requires valid JWT via Contract 6)" },
+    { "id": "NFR2.2", "status": "N/A", "target": "cancellation authorization (owner/admin) is owned by U4; this Unit only receives the caller identity" },
+    { "id": "NFR2.3", "status": "N/A", "target": "rate limiting applies to booking endpoints, owned by U4; GET /audit is admin-only and not a booking endpoint" },
+    { "id": "NFR2.4", "status": "OK", "target": "NFR2.3, NFR2.4 (this Unit implements the audit logging: same-transaction, immutability)" },
+    { "id": "NFR2.5", "status": "OK", "target": "NFR2.8 (no stack traces; RFC 7807 problem details only)" },
+    { "id": "NFR2.6", "status": "OK", "target": "NFR2.7 (parameterized queries only; validated parameters)" },
+    { "id": "NFR2.7", "status": "N/A", "target": "security headers are applied monolith-wide at the shared HTTP middleware layer, not per Unit" },
+    { "id": "NFR3.1", "status": "OK", "target": "NFR3.2 (committed audit rows live in shared PostgreSQL; no in-memory buffer)" },
+    { "id": "NFR3.2", "status": "N/A", "target": "DB unique constraint for overlap prevention is on U4's booking table" },
+    { "id": "NFR4.1", "status": "OK", "target": "NFR2.6 (audit entries retained indefinitely, BR1.8, no purge path)" }
+  ],
+  "reverse": []
+}
