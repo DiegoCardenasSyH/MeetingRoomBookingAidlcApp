@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "unit": "u2-room",
+  "intent_uuid": "01a265be-e267-7c3f-9142-ff23159e6bbb",
+  "owner": "dev1",
+  "taken_by": "Diego dev 1",
+  "generation": 1,
+  "nonce": "3c2c9d94-3484-486f-ae30-987afc6d067e",
+  "base_oid": "07677b04a62c81933b844efb8785846d69388337",
+  "integration_ref": "refs/aidlc/home/159e6bbb/d8e1f7613057/plan",
+  "predecessor_oid": null
+}
