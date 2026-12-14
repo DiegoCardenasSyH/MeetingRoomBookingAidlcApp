@@ -2,14 +2,16 @@ import { describe, expect, it } from 'vitest';
 import type pg from 'pg';
 import { buildApp } from '../../../src/app.js';
 import { AuthMetrics } from '../../../src/adapters/observability/metrics.js';
-import { createMetricsHooks } from '../../../src/adapters/observability/metricsHooks.js';
+import { createMetricsHooks, RoomMetrics } from '../../../src/adapters/observability/metricsHooks.js';
 import { createLogger } from '../../../src/adapters/observability/logger.js';
 import { createAuthMiddleware } from '../../../src/adapters/http/middleware/authMiddleware.js';
+import { RoomService } from '../../../src/domain/services/RoomService.js';
 import {
   FakeUserRepository,
   FakeRefreshTokenRepository,
   buildServiceStack,
 } from '../helpers/serviceStack.js';
+import { FakeRoomRepository } from '../helpers/fakeRoomRepository.js';
 import { bcryptHash, testUsers } from '../../fixtures/users.js';
 
 /** Config used by every API test; no real network listeners are opened (inject). */
@@ -64,7 +66,16 @@ async function buildTestApp(poolOverride?: pg.Pool) {
       query: async () => ({ rows: [{ '?column?': 1 }], rowCount: 1 }),
     } as unknown as pg.Pool);
 
-  const app = await buildApp({ config, logger, pool, metrics, authService });
+  const app = await buildApp({
+    config,
+    logger,
+    pool,
+    metrics,
+    authService,
+    roomService: new RoomService({ roomRepository: new FakeRoomRepository() }),
+    roomRepository: new FakeRoomRepository(),
+    roomMetrics: new RoomMetrics(metrics.registry),
+  });
   // A protected probe route exercising the auth middleware (UC4 boundary).
   app.get('/probe', { preHandler: [createAuthMiddleware(authService)] }, async (request) => ({
     userId: request.user?.userId ?? null,

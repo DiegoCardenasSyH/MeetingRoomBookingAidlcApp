@@ -50,8 +50,11 @@ export async function startIntegrationDb(): Promise<IntegrationDb> {
     connectionParams,
     async truncateAll(): Promise<void> {
       // Restart identity so serial-like state is clean; CASCADE covers the
-      // refresh_tokens → users FK.
-      await client.query('TRUNCATE refresh_tokens, audit_logs, users RESTART IDENTITY CASCADE;');
+      // refresh_tokens → users FK. `rooms` belongs to u2-room; the shared
+      // `bookings` table is created by u4-booking and is absent until then.
+      await client.query(
+        'TRUNCATE rooms, refresh_tokens, audit_logs, users RESTART IDENTITY CASCADE;',
+      );
     },
     async teardown(): Promise<void> {
       await client.end();

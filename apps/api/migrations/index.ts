@@ -3,6 +3,7 @@ import * as migration001 from './001_create_users.js';
 import * as migration002 from './002_create_refresh_tokens.js';
 import * as migration003 from './003_create_audit_logs.js';
 import * as migration005 from './005_create_audit_log.js';
+import * as migration004 from './004_create_rooms.js';
 
 /** The minimal client surface migrations use (works with both PoolClient and pg.Client in tests). */
 export interface MigrationClient {
@@ -22,4 +23,5 @@ export const migrations: readonly Migration[] = [
   migration002,
   migration003,
   migration005,
+  migration004,
 ];
