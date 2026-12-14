@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "unit": "u5-audit",
+  "intent_uuid": "01a265be-e267-7c3f-9142-ff23159e6bbb",
+  "owner": "dev2",
+  "taken_by": "Diego Dev 2",
+  "generation": 1,
+  "nonce": "5647e60e-7d26-4881-b0e8-c4a074383e38",
+  "base_oid": "07677b04a62c81933b844efb8785846d69388337",
+  "integration_ref": "refs/aidlc/home/159e6bbb/d8e1f7613057/plan",
+  "predecessor_oid": null
+}
