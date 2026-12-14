@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 3,
+  "version": 4,
   "work": {
     "id": "01a265be-e267-7c3f-9142-ff23159e6bbb",
     "label": "workshop-facilitar-la-re",
@@ -51,7 +51,19 @@
       ],
       "repos": [],
       "record": "meeting-room-booking-app",
-      "word": {}
+      "word": {
+        "generation": 1,
+        "verdicts": [
+          {
+            "repo": "meeting-room-booking-app",
+            "merged": true,
+            "commit": "7fdc67bc979395900644c217abb0adb8c9d7169d",
+            "how": "ancestry",
+            "head": "7fdc67bc979395900644c217abb0adb8c9d7169d"
+          }
+        ],
+        "done": true
+      }
     },
     {
       "name": "u3-scheduling",
@@ -98,7 +110,19 @@
       ],
       "repos": [],
       "record": "meeting-room-booking-app",
-      "word": {}
+      "word": {
+        "generation": 1,
+        "verdicts": [
+          {
+            "repo": "meeting-room-booking-app",
+            "merged": true,
+            "commit": "84cb82803817414d62d85654a3032105dfc0aa1a",
+            "how": "ancestry",
+            "head": "84cb82803817414d62d85654a3032105dfc0aa1a"
+          }
+        ],
+        "done": true
+      }
     }
   ],
   "skeleton": null,
