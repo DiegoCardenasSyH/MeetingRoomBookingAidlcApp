@@ -1,22 +1,25 @@
 {
-  "name": "scheduling",
-  "version": "1.0.0",
-  "description": "SchedulingKernel — pure scheduling logic library (u3-scheduling, SchedulingUnit). Zero runtime dependencies; consumed at build time via Contract 3.",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
+  "name": "meeting-room-booking",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Meeting room booking system - npm workspaces monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "vitest run --config vitest.config.ts"
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc -b"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.1.2",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
     "typescript": "^5.6.0",
-    "vitest": "^5.1.2"
+    "vitest": "^2.1.0"
   }
 }
