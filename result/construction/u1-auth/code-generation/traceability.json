@@ -1,0 +1,218 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-auth",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.3.1",
+    "AC1.3.2",
+    "AC6.2.1",
+    "AC6.2.2",
+    "AC6.2.3",
+    "AC6.3.1",
+    "AC6.3.2",
+    "AC6.3.3",
+    "AC6.4.1",
+    "AC6.4.2",
+    "AC6.4.3",
+    "NFR1.3",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.3",
+    "NFR2.6",
+    "NFR2.7",
+    "NFR2.1",
+    "NFR2.5",
+    "NFR2.2",
+    "NFR2.4",
+    "NFR4.1",
+    "NFR3.1",
+    "NFR3.2",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/authApi.test.ts"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/authApi.test.ts"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/domain/tokenService.test.ts"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/authApi.test.ts"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/middleware/authMiddleware.ts"
+    },
+    {
+      "id": "AC1.3.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/api/authApi.test.ts"
+    },
+    {
+      "id": "AC1.3.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/tests/unit/domain/authService.test.ts"
+    },
+    {
+      "id": "AC6.2.1",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "AC6.2.2",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "AC6.2.3",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "AC6.3.1",
+      "status": "N/A",
+      "target": "HTTPS redirect is enforced at the reverse proxy / TLS termination layer in the deployment environment, not inside the auth service"
+    },
+    {
+      "id": "AC6.3.2",
+      "status": "N/A",
+      "target": "TLS version policy is enforced at the reverse proxy / TLS termination layer in the deployment environment, not inside the auth service"
+    },
+    {
+      "id": "AC6.3.3",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "AC6.4.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/db/repositories/PgUserRepository.ts"
+    },
+    {
+      "id": "AC6.4.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/db/repositories/PgRefreshTokenRepository.ts"
+    },
+    {
+      "id": "AC6.4.3",
+      "status": "N/A",
+      "target": "SAST scan (CodeQL/Semgrep) is a CI/security-pipeline check over the assembled codebase, run outside this unit's build"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "N/A",
+      "target": "System-level concurrency target (50 concurrent users) is verified by load testing the assembled deployment, not by a single unit"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/db/repositories/PgUserRepository.ts"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/middleware/authMiddleware.ts"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/adapters/http/errorHandler.ts"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "N/A",
+      "target": "u5-audit"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "N/A",
+      "target": "Persistence durability is a property of the PostgreSQL deployment (verified at Build and Test / infrastructure), not of a unit-scoped code path"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "N/A",
+      "target": "u4-booking"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/TokenService.ts"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/TokenService.ts"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/TokenStore.ts"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/CredentialService.ts"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/TokenService.ts"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "meeting-room-booking-app/apps/api/src/domain/services/TokenService.ts"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u1-auth",
+  "upstream_ids": ["NFR1", "NFR1.1", "NFR1.2", "NFR1.3", "NFR2", "NFR2.1", "NFR2.2", "NFR2.3", "NFR2.4", "NFR2.5", "NFR2.6", "NFR2.7", "NFR3", "NFR3.1", "NFR3.2", "NFR4", "NFR4.1"],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "PR1.1, PR1.2, PR1.3, PR1.4, PR2.1, PR2.2, PR2.3, PR3.1, PR3.2, PR3.3"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "PR1.1, PR1.2, PR1.3, PR1.4, PR2.1, PR2.2, PR2.3, PR3.1, PR3.2, PR3.3"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "PR1.1, PR1.2, PR1.3, PR1.4, PR2.1, PR2.2, PR2.3, PR3.1, PR3.2, PR3.3"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "PR2.1, PR2.2, PR2.3, SL1.1, SL1.2"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "SR1.1, SR1.2, SR1.3, SR1.4, SR2.1, SR2.2, SR3.1, SR3.2, SR3.3, SR4.1, SR4.2, SR4.3, SR4.4, SR5.1, SR5.2"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "SR1.1, SR1.3, SR1.4, SR4.2"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "SR2.1, SR2.2"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "SR4.1, OB2.1"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "SR3.3, SR5.1, OB3.1, OB3.2, OB4.1, OB4.2"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "SR1.3"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "SR1.2, SR3.1, SR3.2, SR4.3, TS1.3, TS1.4"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "SR3.1, SR4.4"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "RL1.1, RL1.2, RL1.3, RL2.1, RL2.2, RL2.3, RL2.4, RL3.1, RL3.2, RL3.3, RL4.1, RL4.2, RL5.1, RL5.2, RL6.1, RL6.2"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "RL1.1, RL1.2, RL1.3, RL3.1, RL3.2, RL4.1, RL5.1"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "RL2.1, RL3.1"
+    },
+    {
+      "id": "NFR4",
+      "status": "N/A",
+      "target": "no persistent booking data in this Unit; audit logs covered by SR5.1, OB3.3, OB4.3"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "SR5.1, OB3.3, OB4.3, SL1.3"
+    }
+  ],
+  "derived_nfrs": [
+    {
+      "id": "PR1.1",
+      "description": "Token validation latency p99 ≤ 10 ms",
+      "source": ["NFR1", "Q1"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR1.2",
+      "description": "Login response time p95 ≤ 200 ms",
+      "source": ["NFR1", "derived"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR1.3",
+      "description": "Token refresh response time p95 ≤ 150 ms",
+      "source": ["NFR1", "derived"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR1.4",
+      "description": "Rate limit config update p95 ≤ 100 ms",
+      "source": ["NFR1", "derived"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR2.1",
+      "description": "Support 50 concurrent authenticated sessions",
+      "source": ["NFR1.3", "Q2"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR2.2",
+      "description": "20 login requests/second sustained",
+      "source": ["NFR1.3", "derived"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR2.3",
+      "description": "500 token validations/second sustained",
+      "source": ["NFR1.3", "derived"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR3.1",
+      "description": "≤ 50 MB heap for AuthUnit",
+      "source": ["derived"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR3.2",
+      "description": "10 PostgreSQL connections (pool)",
+      "source": ["Q5", "derived"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "PR3.3",
+      "description": "≤ 5% CPU per core at 50 sessions",
+      "source": ["derived"],
+      "artifact": "performance-requirements.md"
+    },
+    {
+      "id": "SR1.1",
+      "description": "JWT HS256 issuance with 256-bit secret",
+      "source": ["NFR2.1", "BR1.1", "Q1"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR1.2",
+      "description": "Password hashing with bcrypt cost 12",
+      "source": ["NFR2.1", "NFR2.6", "BR1.4", "Q4"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR1.3",
+      "description": "Token validation: signature + expiry, no revocation list",
+      "source": ["NFR2.1", "NFR2.5", "BR1.1", "BR1.5"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR1.4",
+      "description": "Refresh token rotation on each use",
+      "source": ["NFR2.1", "BR1.3", "Q3"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR2.1",
+      "description": "Role-based access control (employee/admin)",
+      "source": ["NFR2.2", "functional-spec"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR2.2",
+      "description": "Resource ownership (booking owner or admin)",
+      "source": ["NFR2.2", "FR5.1", "FR5.4"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR3.1",
+      "description": "Data at rest: bcrypt hashes, env vars for secrets",
+      "source": ["NFR2.6", "NFR2.7", "Q5", "BR1.4"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR3.2",
+      "description": "Data in transit: HTTPS, PostgreSQL TLS",
+      "source": ["NFR2.6", "Q5"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR3.3",
+      "description": "Log sanitization: no secrets, IP hashed",
+      "source": ["NFR2.4", "Q4", "Q7"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR4.1",
+      "description": "Brute force: lockout after 5 failures for 15 min",
+      "source": ["NFR2.3", "Q6"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR4.2",
+      "description": "Token compromise mitigation: short expiry + rotation",
+      "source": ["NFR2.1", "BR1.2", "BR1.3", "BR1.5"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR4.3",
+      "description": "Injection prevention: parameterized queries only",
+      "source": ["NFR2.6"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR4.4",
+      "description": "Security headers: CSP, HSTS, X-Frame-Options, etc.",
+      "source": ["NFR2.7"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR5.1",
+      "description": "Auth audit logging: 90-day retention",
+      "source": ["NFR2.4", "Q4"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SR5.2",
+      "description": "GDPR: erasure, access, minimization",
+      "source": ["derived"],
+      "artifact": "security-requirements.md"
+    },
+    {
+      "id": "SL1.1",
+      "description": "Pilot scale: 50 sessions, 20 login/sec, 500 validation/sec",
+      "source": ["NFR1.3", "Q2"],
+      "artifact": "scalability-requirements.md"
+    },
+    {
+      "id": "SL1.2",
+      "description": "Growth projections to 1000 sessions at 24 months",
+      "source": ["NFR1.3", "derived"],
+      "artifact": "scalability-requirements.md"
+    },
+    {
+      "id": "SL1.3",
+      "description": "Data growth: users, refresh tokens, audit logs (90-day)",
+      "source": ["NFR4.1", "Q4"],
+      "artifact": "scalability-requirements.md"
+    },
+    {
+      "id": "SL2.1",
+      "description": "Horizontal scaling: stateless replicas",
+      "source": ["derived", "Contract 1"],
+      "artifact": "scalability-requirements.md"
+    },
+    {
+      "id": "SL2.2",
+      "description": "Database scaling: read replicas, PgBouncer, partitioning",
+      "source": ["Q5", "derived"],
+      "artifact": "scalability-requirements.md"
+    },
+    {
+      "id": "SL2.3",
+      "description": "Caching: token validation (5 min), user lookup (10 min)",
+      "source": ["derived"],
+      "artifact": "scalability-requirements.md"
+    },
+    {
+      "id": "RL1.1",
+      "description": "99.9% monthly uptime for AuthUnit",
+      "source": ["NFR3.1", "derived"],
+      "artifact": "reliability-requirements.md"
+    },
+    {
+      "id": "RL1.2",
+      "description": "Dependency availability targets",
+      "source": ["NFR3.1", "Q5"],
+      "artifact": "reliability-requirements.md"
+    },
+    {
+      "id": "RL1.3",
+      "description": "Degraded modes: validation works without DB",
+      "source": ["NFR3.1", "derived"],
+      "artifact": "reliability-requirements.md"
+    },
+    {
+      "id": "RL2.1",
+      "description": "DB failure handling: retries, pool exhaustion, constraints",
+      "source": ["NFR3.2", "Q5"],
+      "artifact": "reliability-requirements.md"
+    },
+    {
+      "id": "RL3.1",
+      "description": "PostgreSQL durability: sync replication, PITR, backups",
+      "source": ["NFR3.1", "NFR4.1", "Q5"],
+      "artifact": "reliability-requirements.md"
+    },
+    {
+      "id": "RL4.1",
+      "description": "DR objectives: RPO 0, RTO < 30 min",
+      "source": ["NFR3.1", "Q5"],
+      "artifact": "reliability-requirements.md"
+    },
+    {
+      "id": "RL4.2",
+      "description": "Token compromise recovery: 15 min expiry, rotation, secret rotation",
+      "source": ["NFR2.1", "BR1.2", "BR1.3", "Q3"],
+      "artifact": "reliability-requirements.md"
+    },
+    {
+      "id": "OB1.1",
+      "description": "Observability signals: Metrics + Logs (no traces)",
+      "source": ["Q7"],
+      "artifact": "observability-requirements.md"
+    },
+    {
+      "id": "OB2.1",
+      "description": "Core metrics: 10 counters/histograms/gauges",
+      "source": ["NFR1.1", "NFR1.2", "NFR2.1", "NFR2.3", "Q1", "Q7"],
+      "artifact": "observability-requirements.md"
+    },
+    {
+      "id": "OB3.1",
+      "description": "Structured JSON logging: 7 event types",
+      "source": ["NFR2.4", "Q4", "Q7"],
+      "artifact": "observability-requirements.md"
+    },
+    {
+      "id": "OB4.1",
+      "description": "Auth audit events: 5 types, 90-day retention",
+      "source": ["NFR2.4", "Q4", "Contract 4"],
+      "artifact": "observability-requirements.md"
+    },
+    {
+      "id": "TS1.1",
+      "description": "TypeScript/Node.js 20 LTS",
+      "source": ["team practice"],
+      "artifact": "tech-stack-decisions.md"
+    },
+    {
+      "id": "TS1.2",
+      "description": "Fastify framework for low latency",
+      "source": ["NFR1.1", "Q1"],
+      "artifact": "tech-stack-decisions.md"
+    },
+    {
+      "id": "TS1.3",
+      "description": "PostgreSQL with pg driver",
+      "source": ["NFR3.1", "NFR3.2", "Q5"],
+      "artifact": "tech-stack-decisions.md"
+    },
+    {
+      "id": "TS1.4",
+      "description": "jose (JWT), @node-rs/bcrypt (native)",
+      "source": ["NFR2.1", "NFR2.6", "BR1.1", "BR1.4"],
+      "artifact": "tech-stack-decisions.md"
+    },
+    {
+      "id": "TS1.5",
+      "description": "prom-client + pino (Metrics + Logs)",
+      "source": ["Q7"],
+      "artifact": "tech-stack-decisions.md"
+    }
+  ]
+}
