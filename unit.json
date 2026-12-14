@@ -9,5 +9,45 @@
   "nonce": "d47a21ae-3bc3-4a9f-a894-46effce44d6f",
   "base_oid": "e6c81508b685638155411fa5ac9241f46cc7dea8",
   "integration_ref": "refs/aidlc/home/159e6bbb/d8e1f7613057/plan",
-  "predecessor_oid": null
+  "predecessor_oid": "c05292040f53f2aad2b9d8b1fc21353cd6ec8a38",
+  "result": {
+    "by": "Diego Dev 2",
+    "repos": [
+      {
+        "repo": "meeting-room-booking-app",
+        "branch": "u3-scheduling",
+        "base": "a1bc5b12c733a43ab2501e50ea6d70e9e0582893",
+        "heads": [
+          "7cfd181d5c203eebe4f7d3a12418bb193e907b77"
+        ],
+        "paths": {
+          ".gitignore": "e9d14493c83062d6654d95c33eab794623da833b",
+          "package-lock.json": "c6d52b369c5c9f86bfb050b63c4abe19cc5e3a87",
+          "package.json": "73a0992bf7a75f74dd2d67af2688517127c9957c",
+          "packages/scheduling/package.json": "ef164a58ef909ef64dfadb3c5bbb50371bd6d0d1",
+          "packages/scheduling/src/index.ts": "282bdcb1343a79b2de364f0db6a25733448e8fc5",
+          "packages/scheduling/src/scheduling/checkOverlap.test.ts": "dd8104eae52356172196ba97731bdcd142ccd4d3",
+          "packages/scheduling/src/scheduling/computeAvailability.test.ts": "bd9e7107b3acfdd6d429a3ffb9023e67c796bf75",
+          "packages/scheduling/src/scheduling/kernel.ts": "73b457dcd1e8aae890231ca27f871c333617d87d",
+          "packages/scheduling/src/scheduling/types.test.ts": "6f36d16d1c06101147d4c0ff9584d9edc10257e5",
+          "packages/scheduling/src/scheduling/types.ts": "a233e8f09921ba4e7c10266d30a018377df1033f",
+          "packages/scheduling/src/scheduling/validateBusinessHours.test.ts": "85236c8b3d94448808489f51b52cad1d4ee3ca4b",
+          "packages/scheduling/tsconfig.json": "70a53489019174cbc437c544ed304b0b785b1ede",
+          "packages/scheduling/vitest.config.ts": "e5dd403c305e60a2b44f787bc7d2e693f2d3f62c",
+          "tsconfig.json": "21446e3cfc2d4dd1ab34a7b7d3250aebac591e74"
+        },
+        "patch_id": "c779da3c323d2a14437a0dce3e459fdd87e08fff"
+      }
+    ],
+    "outputs": [
+      "construction/u3-scheduling/code-generation/code-generation-plan.md",
+      "construction/u3-scheduling/code-generation/code-summary.md",
+      "construction/u3-scheduling/code-generation/traceability.json",
+      "construction/u3-scheduling/code-generation/unit-test-instructions.md",
+      "construction/u3-scheduling/infrastructure-design/cicd-pipeline.md",
+      "construction/u3-scheduling/nfr-design/security-design.md",
+      "construction/u3-scheduling/nfr-requirements/security-requirements.md",
+      "construction/u3-scheduling/nfr-requirements/traceability.json"
+    ]
+  }
 }
