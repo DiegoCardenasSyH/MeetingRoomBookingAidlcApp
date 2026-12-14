@@ -1,0 +1,15 @@
+# Lefthook git hooks (TS1.8): pre-commit runs lint + format check + typecheck.
+# Pre-push runs the unit test suite (integration tests need Docker and stay in CI/Build-and-Test).
+pre-commit:
+  commands:
+    lint:
+      run: npm run lint
+    format:
+      run: npm run format:check
+    typecheck:
+      run: npm run typecheck
+
+pre-push:
+  commands:
+    unit-tests:
+      run: npm run test:unit
