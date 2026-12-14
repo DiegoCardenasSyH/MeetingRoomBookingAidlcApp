@@ -1,12 +1,14 @@
-# Multi-stage build for the AuthUnit service
+# Multi-stage build for the AuthUnit service (@mrbooking/api workspace package).
 # (infrastructure-specification: node:20-slim, non-root user, healthcheck on /health/live).
+# Build context: apps/api/ — the npm-workspaces lockfile lives at the repo root,
+# outside this context, so the build installs from the workspace package manifest.
 
 # --- Build stage: compile TypeScript with the full dev toolchain ---
 FROM node:20-slim AS build
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json ./
+RUN npm install --no-audit --no-fund
 
 COPY tsconfig.json tsconfig.typecheck.json ./
 COPY src ./src

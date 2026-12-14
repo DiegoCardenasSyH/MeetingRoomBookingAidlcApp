@@ -1,5 +1,9 @@
 import { defineConfig } from 'vitest/config';
 
+// Global config of this unit (vitest ^2.1.0, monorepo root pin). The named
+// test projects (`unit`, `integration`) live in `vitest.projects.ts` — vitest
+// 2.1 discovers them there and selects them with --project in the
+// `test:unit` / `test:integration` scripts.
 export default defineConfig({
   test: {
     coverage: {
