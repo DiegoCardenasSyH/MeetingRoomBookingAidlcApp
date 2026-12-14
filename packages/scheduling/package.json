@@ -1,0 +1,20 @@
+{
+  "name": "@mrbooking/scheduling",
+  "version": "0.1.0",
+  "description": "SchedulingKernel — pure scheduling logic library (u3-scheduling, SchedulingUnit). Zero runtime dependencies; consumed at build time via Contract 3.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.0"
+  }
+}
