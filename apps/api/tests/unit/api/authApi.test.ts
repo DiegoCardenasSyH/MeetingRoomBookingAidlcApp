@@ -33,6 +33,7 @@ const config = {
   LOG_LEVEL: 'error' as const,
   TOKEN_VALIDATION_CACHE_TTL_SECONDS: 300,
   TOKEN_VALIDATION_CACHE_MAX_ENTRIES: 1000,
+  AUDIT_LOG_TABLE: 'audit_log',
 };
 
 const logger = createLogger(config);

@@ -10,6 +10,7 @@ import type { RoomService } from './domain/services/RoomService.js';
 import type { RoomRepository } from './domain/repositories/RoomRepository.js';
 import { registerErrorHandler } from './adapters/http/errorHandler.js';
 import { registerRoutes } from './adapters/http/routes/index.js';
+import { registerAuditRoutes } from './audit/audit.routes.js';
 
 /** Collapsible dependency bundle handed to the application factory. */
 export interface AppDependencies {
@@ -46,6 +47,15 @@ export async function buildApp(deps: AppDependencies): Promise<FastifyInstance> 
     roomService: deps.roomService,
     roomRepository: deps.roomRepository,
     roomMetrics: deps.roomMetrics,
+  });
+
+  // AuditUnit surface (U5): the admin-only GET /audit endpoint (route
+  // registration only — this is the plan's single shared-file touchpoint).
+  registerAuditRoutes(app, {
+    authService: deps.authService,
+    pool: deps.pool,
+    logger: deps.logger,
+    auditTableName: deps.config.AUDIT_LOG_TABLE,
   });
 
   return app;

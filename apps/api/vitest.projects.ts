@@ -16,4 +16,10 @@ export default defineWorkspace([
       include: ['tests/integration/**/*.test.ts'],
     },
   },
+  {
+    test: {
+      name: 'audit',
+      include: ['test/audit/**/*.test.ts'],
+    },
+  },
 ]);
