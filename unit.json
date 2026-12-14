@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "unit": "u4-booking",
+  "intent_uuid": "01a265be-e267-7c3f-9142-ff23159e6bbb",
+  "owner": "dev1",
+  "taken_by": "Diego dev 1",
+  "generation": 1,
+  "nonce": "68c1dda3-416e-4686-9038-3b2e1d7284a6",
+  "base_oid": "9bc36a67d6ad871a21bb47291a5d95b345d3c139",
+  "integration_ref": "refs/aidlc/home/159e6bbb/d8e1f7613057/plan",
+  "predecessor_oid": null
+}
