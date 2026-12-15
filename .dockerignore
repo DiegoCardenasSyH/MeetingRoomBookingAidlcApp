@@ -1,0 +1,16 @@
+# Keep the docker build context (repo root) lean: only manifests, TS configs
+# and sources are needed to build apps/api and packages/scheduling.
+.git
+.gitignore
+node_modules
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+**/*.log
+**/.eslintcache
+apps/api/test
+apps/api/tests
+apps/api/scripts
+lefthook.yml

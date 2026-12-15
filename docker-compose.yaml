@@ -1,0 +1,116 @@
+# Local development stack: PostgreSQL 16 + schema migrations + the API + the SPA.
+# The frontend (../meeting-room-booking-view) is built here too; its nginx
+# proxies /api/ to the api service (API_UPSTREAM), so the whole system is
+# reachable through a single origin: http://localhost:5173
+# That repository also has its own docker-compose.yaml for standalone use —
+# don't run both at once (both publish 5173).
+#
+# Usage (from the repository root):
+#   docker compose up -d --build      # build & start; migrations run before the API
+#   docker compose logs -f migrate    # watch the migration job
+#   docker compose run --rm migrate   # re-run migrations (idempotent, schema_migrations)
+#   docker compose down -v            # stop and delete the database volume
+#
+# Demo users (seeded by the `seed` service, upserted on every up):
+#   admin    — admin@demo.local     / Admin1234!
+#   employee — empleado@demo.local  / Empleado1234!
+# (dev credentials only — change them via SEED_ADMIN_PASSWORD /
+#  SEED_EMPLOYEE_PASSWORD for any non-disposable environment).
+#
+# The database credentials match apps/api/.env.example (local development only).
+name: meeting-room-booking
+
+# Shared environment for the migration job and the API. JWT_SECRETS has a
+# local-development default — override it for any non-disposable environment
+# (e.g. JWT_SECRETS="$(openssl rand -base64 32)" docker compose up).
+x-api-env: &api-env
+  DATABASE_URL: postgresql://auth:auth@db:5432/meeting_room_booking
+  # Local Postgres serves no TLS; the config schema default is DB_SSL=true.
+  DB_SSL: "false"
+  JWT_SECRETS: ${JWT_SECRETS:-local-dev-jwt-secret-do-not-use-in-prod-0123456789}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: auth
+      POSTGRES_PASSWORD: auth
+      POSTGRES_DB: meeting_room_booking
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auth -d meeting_room_booking"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    # Uncomment to reach the database from the host (psql, DBeaver, ...):
+    # ports:
+    #   - "127.0.0.1:5432:5432"
+
+  # One-shot job: applies pending migrations and exits. The `api` service
+  # waits for it via condition: service_completed_successfully, so the schema
+  # always exists before the server accepts traffic.
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ["node", "dist/src/db/migrate.js"]
+    environment: *api-env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  # One-shot job: (re)creates the demo users — one admin and one employee —
+  # since there is no registration endpoint. Runs after the migrations and
+  # upserts (idempotent). Passwords default to the dev credentials documented
+  # in the header; override with SEED_ADMIN_PASSWORD / SEED_EMPLOYEE_PASSWORD.
+  seed:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ["node", "dist/src/db/seedUsers.js"]
+    environment: *api-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "3000:3000"
+    environment: *api-env
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  # SPA served by nginx (source: ../meeting-room-booking-view). The image
+  # bakes VITE_API_BASE_URL's default ("/api"), so browser calls are
+  # same-origin and nginx forwards /api/ to the api service via the
+  # API_UPSTREAM template variable (envsubst at startup).
+  view:
+    build:
+      context: ../meeting-room-booking-view
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    environment:
+      API_UPSTREAM: http://api:3000
+    depends_on:
+      api:
+        condition: service_healthy
+
+# Stable network name: the view stack (../meeting-room-booking-view) declares
+# it as external to proxy /api/ to the `api` service.
+networks:
+  default:
+    name: meeting-room-booking-net
+
+volumes:
+  db-data:
