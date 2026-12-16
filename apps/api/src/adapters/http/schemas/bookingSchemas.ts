@@ -52,7 +52,8 @@ export type AvailabilityQuery = z.infer<typeof availabilityQuerySchema>;
 /** GET /bookings query — pagination plus the admin-only user filter (BR5.1). */
 export const bookingListQuerySchema = z
   .object({
-    userId: z.string().uuid().optional(),
+    // User identity is AuthUnit's TEXT employee_id (e.g. "emp-001"), not a UUID.
+    userId: z.string().min(1).optional(),
     page: z.coerce.number().int().min(1).optional(),
     pageSize: z.coerce.number().int().min(1).optional(),
   })

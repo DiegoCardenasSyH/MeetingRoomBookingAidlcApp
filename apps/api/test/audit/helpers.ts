@@ -51,28 +51,38 @@ export async function connectTestDb(): Promise<pg.Client> {
 
   // Apply pending migrations once, tracked like the monolith's migrate runner
   // (src/db/migrate.ts) so repeated test files do not re-apply applied ids.
-  await client.query(`
-    CREATE TABLE IF NOT EXISTS schema_migrations (
-      id        TEXT        PRIMARY KEY,
-      applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
-    );
-  `);
-  for (const migration of migrations) {
-    const applied = await client.query('SELECT 1 FROM schema_migrations WHERE id = $1', [
-      migration.id,
-    ]);
-    if (applied.rowCount && applied.rowCount > 0) {
-      continue;
+  // The advisory lock serializes concurrent test files racing the same fresh
+  // database: parallel `CREATE TABLE` statements collide on the pg_type
+  // catalog ("duplicate key value violates unique constraint
+  // pg_type_typname_nsp_index").
+  const advisoryKey = 721834921;
+  await client.query('SELECT pg_advisory_lock($1)', [advisoryKey]);
+  try {
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS schema_migrations (
+        id        TEXT        PRIMARY KEY,
+        applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
+      );
+    `);
+    for (const migration of migrations) {
+      const applied = await client.query('SELECT 1 FROM schema_migrations WHERE id = $1', [
+        migration.id,
+      ]);
+      if (applied.rowCount && applied.rowCount > 0) {
+        continue;
+      }
+      await client.query('BEGIN');
+      try {
+        await migration.up(client);
+        await client.query('INSERT INTO schema_migrations (id) VALUES ($1)', [migration.id]);
+        await client.query('COMMIT');
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+      }
     }
-    await client.query('BEGIN');
-    try {
-      await migration.up(client);
-      await client.query('INSERT INTO schema_migrations (id) VALUES ($1)', [migration.id]);
-      await client.query('COMMIT');
-    } catch (error) {
-      await client.query('ROLLBACK');
-      throw error;
-    }
+  } finally {
+    await client.query('SELECT pg_advisory_unlock($1)', [advisoryKey]);
   }
   return client;
 }

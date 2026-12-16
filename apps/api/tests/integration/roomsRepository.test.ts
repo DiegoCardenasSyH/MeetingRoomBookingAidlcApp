@@ -64,8 +64,8 @@ describe('PgRoomRepository', () => {
     status: 'confirmed' | 'cancelled' = 'confirmed',
   ) {
     await db.client.query(
-      // user_id is a UUID since u4-booking owns the production bookings table
-      // (migration 006); the previous test-only table had no type constraint.
+      // user_id is the AuthUnit employee_id (TEXT, migration 007) — the same
+      // identity AuthResult.userId carries.
       `INSERT INTO bookings (room_id, user_id, start_time, end_time, status)
        VALUES ($1, '22222222-2222-4222-8222-222222222222', $2, $3, $4);`,
       [roomId, start, end, status],

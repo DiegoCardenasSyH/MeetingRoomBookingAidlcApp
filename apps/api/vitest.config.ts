@@ -6,6 +6,10 @@ import { defineConfig } from 'vitest/config';
 // `test:unit` / `test:integration` scripts.
 export default defineConfig({
   test: {
+    // Testcontainers integration tests start a container and apply all
+    // migrations inside a beforeAll hook; a cold image cache can exceed the
+    // 10 s default budget.
+    hookTimeout: 120_000,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],

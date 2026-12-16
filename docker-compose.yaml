@@ -1,9 +1,7 @@
 # Local development stack: PostgreSQL 16 + schema migrations + the API + the SPA.
-# The frontend (../meeting-room-booking-view) is built here too; its nginx
-# proxies /api/ to the api service (API_UPSTREAM), so the whole system is
-# reachable through a single origin: http://localhost:5173
-# That repository also has its own docker-compose.yaml for standalone use —
-# don't run both at once (both publish 5173).
+# The SPA (../meeting-room-booking-view) is built here too; its nginx proxies
+# /api/ to the `api` service, so the whole system is reachable through a
+# single origin: http://localhost:5173 (the API is also exposed on :3000).
 #
 # Usage (from the repository root):
 #   docker compose up -d --build      # build & start; migrations run before the API
@@ -90,21 +88,15 @@ services:
       migrate:
         condition: service_completed_successfully
 
-  # SPA served by nginx (source: ../meeting-room-booking-view). The image
-  # bakes VITE_API_BASE_URL's default ("/api"), so browser calls are
-  # same-origin and nginx forwards /api/ to the api service via the
-  # API_UPSTREAM template variable (envsubst at startup).
+  # SPA (React + Vite) built from the sibling repository and served by nginx;
+  # /api/ is proxied to the `api` service on the shared network, so the app is
+  # consumed from a single origin (no CORS needed).
   view:
     build:
       context: ../meeting-room-booking-view
       dockerfile: Dockerfile
     ports:
       - "5173:80"
-    environment:
-      API_UPSTREAM: http://api:3000
-    depends_on:
-      api:
-        condition: service_healthy
 
 # Stable network name: the view stack (../meeting-room-booking-view) declares
 # it as external to proxy /api/ to the `api` service.
