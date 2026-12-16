@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 4,
+  "version": 5,
   "work": {
     "id": "01a265be-e267-7c3f-9142-ff23159e6bbb",
     "label": "workshop-facilitar-la-re",
@@ -101,7 +101,19 @@
       ],
       "repos": [],
       "record": "meeting-room-booking-app",
-      "word": {}
+      "word": {
+        "generation": 1,
+        "verdicts": [
+          {
+            "repo": "meeting-room-booking-app",
+            "merged": true,
+            "commit": "0d4ca51f1427f23ebfb7fb0579470f5b83193c76",
+            "how": "ancestry",
+            "head": "0d4ca51f1427f23ebfb7fb0579470f5b83193c76"
+          }
+        ],
+        "done": true
+      }
     },
     {
       "name": "u5-audit",
